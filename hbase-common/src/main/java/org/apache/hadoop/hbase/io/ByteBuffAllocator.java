@@ -313,7 +313,7 @@ public class ByteBuffAllocator {
     // Allocate from ByteBufferPool until the remaining is less than minSizeForReservoirUse or
     // reservoir is exhausted.
     int remain = size;
-    while (remain >= minSizeForReservoirUse) {
+    while (remain > minSizeForReservoirUse) {
       ByteBuffer bb = this.getBuffer();
       if (bb == null) {
         break;

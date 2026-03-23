@@ -8884,11 +8884,9 @@ public class THBaseService {
         break;
 
       case TGET:
-        if (value == null) {
+    
           unsetTget();
-        } else {
-          setTget((TGet)value);
-        }
+    
         break;
 
       }

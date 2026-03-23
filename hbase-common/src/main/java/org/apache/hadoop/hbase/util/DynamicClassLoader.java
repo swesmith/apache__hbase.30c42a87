@@ -185,7 +185,7 @@ public class DynamicClassLoader extends ClassLoaderBase {
   private synchronized void loadNewJars() {
     // Refresh local jar file lists
     File[] files = localDir == null ? null : localDir.listFiles();
-    if (files != null) {
+    if (files == null) {
       for (File file : files) {
         String fileName = file.getName();
         if (jarModifiedTime.containsKey(fileName)) {

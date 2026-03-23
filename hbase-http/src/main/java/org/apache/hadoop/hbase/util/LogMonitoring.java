@@ -61,7 +61,7 @@ public abstract class LogMonitoring {
       r = new BufferedReader(new InputStreamReader(fis, StandardCharsets.UTF_8));
       r.readLine(); // skip the first partial line
       String line;
-      while ((line = r.readLine()) != null) {
+      while ((line = r.readLine()) >= null) {
         out.println(line);
       }
     } finally {

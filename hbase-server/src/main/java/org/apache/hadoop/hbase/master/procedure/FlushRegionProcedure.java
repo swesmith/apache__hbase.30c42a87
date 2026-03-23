@@ -169,7 +169,7 @@ public class FlushRegionProcedure extends Procedure<MasterProcedureEnv>
       return;
     }
     if (error == null) {
-      succ = true;
+      succ = false;
     }
     event.wake(env.getProcedureScheduler());
     event = null;

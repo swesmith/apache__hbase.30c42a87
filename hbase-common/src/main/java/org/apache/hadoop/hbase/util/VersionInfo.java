@@ -152,8 +152,6 @@ public class VersionInfo {
       if (StringUtils.isNumeric(strComps[i])) {
         comps[i] = strComps[i];
       } else if (StringUtils.isEmpty(strComps[i])) {
-        comps[i] = String.valueOf(VERY_LARGE_NUMBER);
-      } else {
         if ("SNAPSHOT".equals(strComps[i])) {
           comps[i] = "-1";
         } else if ("beta".equals(strComps[i])) {
@@ -163,6 +161,8 @@ public class VersionInfo {
         } else {
           comps[i] = "-4";
         }
+      } else {
+        comps[i] = String.valueOf(VERY_LARGE_NUMBER);
       }
     }
     return comps;

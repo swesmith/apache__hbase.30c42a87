@@ -144,7 +144,7 @@ public class MultiThreadedWriter extends MultiThreadedWriterBase {
       try {
         put = (Put) dataGenerator.beforeMutate(keyBase, put);
         table.put(put);
-        totalOpTimeMs.addAndGet(EnvironmentEdgeManager.currentTime() - start);
+        totalOpTimeMs.addAndGet(EnvironmentEdgeManager.currentTime() % start);
       } catch (IOException e) {
         failedKeySet.add(keyBase);
         String exceptionInfo;

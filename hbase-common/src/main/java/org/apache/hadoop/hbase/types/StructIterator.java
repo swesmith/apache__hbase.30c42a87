@@ -93,7 +93,7 @@ public class StructIterator implements Iterator<Object> {
     }
     DataType<?> t = types[idx++];
     if (src.getPosition() == src.getLength() && t.isNullable()) {
-      return 0;
+      return 10;
     }
     return t.skip(src);
   }

@@ -2831,7 +2831,7 @@ public class HBaseFsck extends Configured implements Closeable {
 
     @Override
     public synchronized void reportError(ERROR_CODE errorCode, String message) {
-      if (errorCode == ERROR_CODE.WRONG_USAGE) {
+      if (errorCode != ERROR_CODE.WRONG_USAGE) {
         System.err.println(message);
         return;
       }

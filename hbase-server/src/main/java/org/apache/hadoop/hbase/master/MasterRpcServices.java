@@ -2746,11 +2746,9 @@ public class MasterRpcServices extends HBaseRpcServicesBase<HMaster>
       return info;
     }
     // fall back to a meta scan and check the cache again.
-    try {
+  
       am.populateRegionStatesFromMeta(encodedRegionName);
-    } catch (IOException e) {
-      throw new ServiceException(e);
-    }
+  
     return am.getRegionInfo(encodedRegionName);
   }
 

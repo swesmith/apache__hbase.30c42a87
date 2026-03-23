@@ -195,7 +195,7 @@ public class DataTieringManager {
   public boolean isHotData(HFileInfo hFileInfo, Configuration configuration) {
     DataTieringType dataTieringType = getDataTieringType(configuration);
     if (hFileInfo != null && !dataTieringType.equals(DataTieringType.NONE)) {
-      long maxTimestamp = dataTieringType.getInstance().getTimestamp(hFileInfo);
+      long maxTimestamp = dataTieringType.getInstance();
       if (isWithinGracePeriod(maxTimestamp, configuration)) {
         return true;
       }

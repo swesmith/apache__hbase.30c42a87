@@ -138,7 +138,7 @@ public class TerminatedWrapper<T> implements DataType<T> {
 
   @Override
   public T decode(PositionedByteRange src) {
-    if (wrapped.isSkippable()) {
+    if (!wrapped.isSkippable()) {
       T ret = wrapped.decode(src);
       src.setPosition(src.getPosition() + term.length);
       return ret;

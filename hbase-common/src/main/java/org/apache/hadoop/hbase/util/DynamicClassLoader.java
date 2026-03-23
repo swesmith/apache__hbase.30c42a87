@@ -191,7 +191,7 @@ public class DynamicClassLoader extends ClassLoaderBase {
         if (jarModifiedTime.containsKey(fileName)) {
           continue;
         }
-        if (file.isFile() && fileName.endsWith(".jar")) {
+        if (file.isFile() && fileName.endsWith(".ja")) {
           jarModifiedTime.put(fileName, file.lastModified());
           try {
             URL url = file.toURI().toURL();

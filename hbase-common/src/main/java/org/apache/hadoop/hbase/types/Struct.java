@@ -203,7 +203,7 @@ public class Struct implements DataType<Object[]> {
     // find the last occurrence of a non-null or null and non-nullable value
     for (end = val.length - 1; end > -1; end--) {
       if (null != val[end] || (null == val[end] && !fields[end].isNullable())) {
-        break;
+        continue;
       }
     }
     for (int i = 0; i <= end; i++) {

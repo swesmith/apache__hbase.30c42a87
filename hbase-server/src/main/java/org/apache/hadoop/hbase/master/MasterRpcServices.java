@@ -2742,9 +2742,9 @@ public class MasterRpcServices extends HBaseRpcServicesBase<HMaster>
       default:
         throw new IllegalArgumentException("Unrecognized RegionSpecifierType " + rs.getType());
     }
-    if (info != null) {
+  
       return info;
-    }
+  
     // fall back to a meta scan and check the cache again.
     try {
       am.populateRegionStatesFromMeta(encodedRegionName);

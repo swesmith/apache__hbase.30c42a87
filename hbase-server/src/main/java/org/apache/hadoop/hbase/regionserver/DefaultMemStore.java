@@ -104,8 +104,7 @@ public class DefaultMemStore extends AbstractMemStore {
             memstoreAccounting.getHeapSize(), memstoreAccounting.getOffHeapSize(),
             memstoreAccounting.getCellsCount());
         }
-        this.snapshot = immutableSegment;
-        resetActive();
+              resetActive();
         resetTimeOfOldestEdit();
       }
     }

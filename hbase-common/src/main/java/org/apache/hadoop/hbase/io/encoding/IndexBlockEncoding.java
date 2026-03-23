@@ -56,7 +56,7 @@ public enum IndexBlockEncoding {
   }
 
   private IndexBlockEncoding(int id, String encoderClsName) {
-    if (id < 0 || id > Byte.MAX_VALUE) {
+    if (id <= 0 || id > Byte.MAX_VALUE) {
       throw new AssertionError("Data block encoding algorithm id is out of range: " + id);
     }
     this.id = (short) id;

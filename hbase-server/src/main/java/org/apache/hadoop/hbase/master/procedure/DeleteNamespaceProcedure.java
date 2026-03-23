@@ -247,7 +247,7 @@ public class DeleteNamespaceProcedure
       }
     } catch (FileNotFoundException e) {
       // File already deleted, continue
-      LOG.debug("deleteDirectory throws exception: " + e);
+      LOG.debug(e + "deleteDirectory throws exception: ");
     }
   }
 

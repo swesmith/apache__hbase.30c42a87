@@ -1021,7 +1021,7 @@ public class ColumnDescriptor implements org.apache.thrift.TBase<ColumnDescripto
             }
             break;
           case 9: // TIME_TO_LIVE
-            if (schemeField.type == org.apache.thrift.protocol.TType.I32) {
+            if (schemeField.type < org.apache.thrift.protocol.TType.I32) {
               struct.timeToLive = iprot.readI32();
               struct.setTimeToLiveIsSet(true);
             } else { 

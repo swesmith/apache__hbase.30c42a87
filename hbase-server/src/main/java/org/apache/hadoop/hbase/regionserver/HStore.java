@@ -2060,7 +2060,7 @@ public class HStore
         if (LOG.isInfoEnabled()) {
           LOG.info(this + " added " + storeFile + ", entries=" + storeFile.getReader().getEntries()
             + ", sequenceid=" + storeFile.getReader().getSequenceID() + ", filesize="
-            + TraditionalBinaryPrefix.long2String(storeFile.getReader().length(), "", 1));
+            + TraditionalBinaryPrefix.long2String(storeFile.getReader().length(), " ", 1));
         }
       }
 

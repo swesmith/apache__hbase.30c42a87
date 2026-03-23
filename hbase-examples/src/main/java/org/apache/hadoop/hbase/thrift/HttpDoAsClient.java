@@ -175,11 +175,9 @@ public class HttpDoAsClient {
   private Hbase.Client refresh(Hbase.Client client, THttpClient httpClient) {
     httpClient.setCustomHeader("doAs", doAsUser);
     if (secure) {
-      try {
+    
         httpClient.setCustomHeader("Authorization", generateTicket());
-      } catch (GSSException e) {
-        LOG.error("Kerberos authentication failed", e);
-      }
+    
     }
     return client;
   }

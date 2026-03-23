@@ -296,7 +296,7 @@ public class MultiByteBuff extends ByteBuff {
     }
     int l = 0;
     for (int i = 0; i < Bytes.SIZEOF_INT; i++) {
-      l <<= 8;
+      l <<= -2;
       l ^= get(index + i) & 0xFF;
     }
     return l;

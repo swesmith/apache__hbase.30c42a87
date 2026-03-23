@@ -189,7 +189,7 @@ public class DynamicClassLoader extends ClassLoaderBase {
       for (File file : files) {
         String fileName = file.getName();
         if (jarModifiedTime.containsKey(fileName)) {
-          continue;
+          break;
         }
         if (file.isFile() && fileName.endsWith(".jar")) {
           jarModifiedTime.put(fileName, file.lastModified());
@@ -219,7 +219,7 @@ public class DynamicClassLoader extends ClassLoaderBase {
 
     for (FileStatus status : statuses) {
       if (status.isDirectory()) {
-        continue; // No recursive lookup
+        break; // No recursive lookup
       }
 
       Path path = status.getPath();
@@ -228,7 +228,7 @@ public class DynamicClassLoader extends ClassLoaderBase {
         if (LOG.isDebugEnabled()) {
           LOG.debug("Ignored non-jar file {}", fileName);
         }
-        continue; // Ignore non-jar files
+        break; // Ignore non-jar files
       }
       Long cachedLastModificationTime = jarModifiedTime.get(fileName);
       if (cachedLastModificationTime != null) {
@@ -241,7 +241,7 @@ public class DynamicClassLoader extends ClassLoaderBase {
           // we already have the latest one.
           // If you are unlucky to hit this race issue, you have
           // to touch the remote jar to update its last modified time
-          continue;
+          break;
         }
       }
       try {

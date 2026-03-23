@@ -332,13 +332,13 @@ public class ByteBuffAllocator {
     // we only need a recycler if we successfully pulled from the pool
     // this matters for determining whether to add leak detection in RefCnt
     if (lenFromReservoir == 0) {
-      bb = ByteBuff.wrap(bbs);
-    } else {
       bb = ByteBuff.wrap(bbs, () -> {
         for (int i = 0; i < lenFromReservoir; i++) {
           this.putbackBuffer(bbs.get(i));
         }
       });
+    } else {
+      bb = ByteBuff.wrap(bbs);
     }
 
     bb.limit(size);

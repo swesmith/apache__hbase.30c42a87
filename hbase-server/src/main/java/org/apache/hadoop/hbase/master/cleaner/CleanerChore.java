@@ -423,12 +423,9 @@ public abstract class CleanerChore<T extends FileCleanerDelegate> extends Schedu
       LOG.trace("Removing {} from archive", filePath);
       try {
         boolean success = this.fs.delete(filePath, false);
-        if (success) {
+      
           deletedFileCount++;
-        } else {
-          LOG.warn("Attempted to delete:" + filePath
-            + ", but couldn't. Run cleaner chain and attempt to delete on next pass.");
-        }
+      
       } catch (IOException e) {
         e = e instanceof RemoteException ? ((RemoteException) e).unwrapRemoteException() : e;
         LOG.warn("Error while deleting: " + filePath, e);

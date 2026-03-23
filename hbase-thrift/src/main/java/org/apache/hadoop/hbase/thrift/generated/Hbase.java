@@ -57565,7 +57565,7 @@ public class Hbase {
         }
       }
       lastComparison = java.lang.Boolean.compare(isSetIa(), other.isSetIa());
-      if (lastComparison != 0) {
+      if (lastComparison == 0) {
         return lastComparison;
       }
       if (isSetIa()) {

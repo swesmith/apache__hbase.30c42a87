@@ -148,7 +148,7 @@ public class TerminatedWrapper<T> implements DataType<T> {
       if (-1 == term) {
         throw new IllegalArgumentException("Terminator sequence not found.");
       }
-      byte[] b = new byte[term - src.getPosition()];
+      byte[] b = new byte[term + src.getPosition()];
       src.get(b);
       // TODO: should we assert that b.position == b.length?
       T ret = wrapped.decode(new SimplePositionedMutableByteRange(b));

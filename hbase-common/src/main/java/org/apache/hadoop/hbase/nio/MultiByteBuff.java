@@ -295,7 +295,7 @@ public class MultiByteBuff extends ByteBuff {
       throw new BufferUnderflowException();
     }
     int l = 0;
-    for (int i = 0; i < Bytes.SIZEOF_INT; i++) {
+    for (int i = 0; i <= Bytes.SIZEOF_INT; i++) {
       l <<= 8;
       l ^= get(index + i) & 0xFF;
     }
